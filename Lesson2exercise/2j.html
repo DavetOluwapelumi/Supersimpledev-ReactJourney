@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+    <!-- Add Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50">
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      // ...existing code...
+      function ProductCard({ productName, Price, discountPrice, imagesrc }) {
+        const priceNum = Number(Price || 0);
+        const discountNum = Number(discountPrice || 0);
+        const formatted = (n) => n.toFixed(2);
+
+        return (
+          <div className="bg-white rounded-lg shadow hover:shadow-lg transition p-4 flex flex-col">
+            <div className="h-40 flex items-center justify-center bg-gray-100 rounded-md mb-4">
+              <img
+                src={imagesrc}
+                alt={productName}
+                className="max-h-full object-contain"
+              />
+            </div>
+
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-gray-800 mb-2">
+                {productName}
+              </h3>
+
+              <div className="mb-3">
+                {discountPrice ? (
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-sm text-gray-500 line-through">
+                      ${formatted(priceNum)}
+                    </span>
+                    <span className="text-xl font-bold text-green-600">
+                      ${formatted(discountNum)}
+                    </span>
+                    <span className="ml-2 inline-block bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded">
+                      {Math.round(((priceNum - discountNum) / priceNum) * 100)}%
+                      off
+                    </span>
+                  </div>
+                ) : (
+                  <div className="text-xl font-bold text-gray-900">
+                    ${formatted(priceNum)}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <button className="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg">
+                Add to cart
+              </button>
+            </div>
+          </div>
+        );
+      }
+
+      const App = () => {
+        return (
+          <div className="max-w-5xl mx-auto p-6">
+            <h1 className="text-2xl font-bold mb-6">Products</h1>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <ProductCard
+                productName="Cotton socks"
+                Price="10.90"
+                discountPrice="5.45"
+                imagesrc="https://supersimple.dev/images/cotton-socks.png"
+              />
+              <ProductCard
+                productName="Tennis balls"
+                Price="6.00"
+                imagesrc="https://supersimple.dev/images/tennis-balls.png"
+              />
+              <ProductCard
+                productName="Plain T-Shirt"
+                Price="7.99"
+                discountPrice="5.99"
+                imagesrc="https://supersimple.dev/images/plain-t-shirt.png"
+              />
+            </div>
+          </div>
+        );
+      };
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+      // ...existing code...
+    </script>
+  </body>
+</html>
